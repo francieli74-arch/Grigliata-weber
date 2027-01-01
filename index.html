@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Weber 5750 Masterclass — L'Arte della Griglia a Carbonella. Guida definitiva: accensione, gestione prese d'aria, cottura diretta e indiretta, tempi e temperature per ogni pietanza.">
   <meta name="theme-color" content="#1a0e00">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
   <title>Weber 5750 Masterclass — L'Arte della Griglia a Carbonella</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,6 +14,7 @@
       --surface: #1a1a1a;
       --surface2: #242424;
       --accent: #f4511e;
+      --accent-strong: #c73e1d;
       --accent-glow: #ff6e40;
       --gold: #d4a574;
       --text: #e8e0d5;
@@ -48,7 +50,7 @@
     .cta-group::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:rgba(255,255,255,0.05); }
     .btn { display: inline-block; padding: 0.7rem 1.4rem; border-radius: var(--radius); font-weight: 700; font-size: 0.95rem; text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; border: none; cursor: pointer; }
     .btn:hover { transform: translateY(-2px); text-decoration: none; }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 2px 12px rgba(244,81,30,0.35); }
+    .btn-primary { background: var(--accent-strong); color: #fff; box-shadow: 0 2px 12px rgba(244,81,30,0.35); }
     .btn-primary:hover { box-shadow: 0 4px 20px rgba(244,81,30,0.55); }
     .btn-outline { background: transparent; color: var(--accent-glow); border: 2px solid var(--accent); }
     .btn-outline:hover { background: rgba(244,81,30,0.1); }
@@ -61,10 +63,10 @@
     .lezione { background: linear-gradient(180deg, #1f1f1f 0%, #161616 100%); border-radius: var(--radius); padding: 1.8rem 1.6rem; margin: 1.5rem 0; border: 1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
     .lezione[id] { scroll-margin-top: 80px; }
     #top { scroll-margin-top: 80px; }
-    .lezione .num { display: inline-block; background: var(--accent); color: #fff; width: 2rem; height: 2rem; border-radius: 50%; text-align: center; line-height: 2rem; font-weight: 700; font-size: 0.9rem; margin-right: 0.5rem; vertical-align: middle; }
+    .lezione .num { display: inline-block; background: var(--accent-strong); color: #fff; width: 2rem; height: 2rem; border-radius: 50%; text-align: center; line-height: 2rem; font-weight: 700; font-size: 0.9rem; margin-right: 0.5rem; vertical-align: middle; }
     /* Process steps */
     .step { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
-    .step-num { flex-shrink: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--accent); color: #fff; text-align: center; line-height: 2.4rem; font-weight: 700; font-size: 1rem; }
+    .step-num { flex-shrink: 0; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--accent-strong); color: #fff; text-align: center; line-height: 2.4rem; font-weight: 700; font-size: 1rem; }
     .step-content { flex: 1; }
     /* Heat zones viz */
     .zone-demo { display: flex; gap: 0.5rem; margin: 0.8rem 0; align-items: center; flex-wrap: wrap; }
@@ -72,13 +74,14 @@
     .zone-demo .food { padding: 0.4rem 0.8rem; border-radius: 5px; background: var(--surface2); font-weight: 700; }
     .zone-demo .empty { padding: 0.4rem 0.8rem; color: var(--text-dim); font-style: italic; }
     .coal-pill { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
-    .coal-pill.active { background: linear-gradient(135deg, #f4511e, #ff8f00); color: #fff; box-shadow: 0 0 10px rgba(244,81,30,0.5); }
+    .coal-pill.active { background: linear-gradient(135deg, #c73e1d, #b03a15); color: #fff; box-shadow: 0 0 10px rgba(244,81,30,0.5); }
     .food-pill { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; background: var(--surface2); border: 1px solid var(--gold); color: var(--gold); }
     .zone-label { padding: 0.4rem 0.8rem; color: var(--text-dim); font-style: italic; font-size: 0.85rem; }
     /* Tables */
     .table-wrap { overflow-x: auto; margin: 1rem 0; }
+    .table-wrap:focus-visible { outline: 2px solid var(--accent-glow); outline-offset: 2px; border-radius: 4px; }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 600px; }
-    th { background: var(--accent); color: #fff; padding: 0.55rem 0.6rem; text-align: left; font-weight: 700; white-space: nowrap; }
+    th { background: var(--accent-strong); color: #fff; padding: 0.55rem 0.6rem; text-align: left; font-weight: 700; white-space: nowrap; }
     td { padding: 0.5rem 0.6rem; border-bottom: 1px solid #2a2a2a; }
     tr:hover td { background: var(--surface2); }
     /* Doneness grid */
@@ -144,9 +147,9 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
     :focus-visible { outline: 2px solid var(--accent-glow); outline-offset: 2px; }
     /* Back to top */
-    .back-to-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent); color: #fff; border: none; font-size: 1.3rem; cursor: pointer; z-index: 200; box-shadow: 0 2px 12px rgba(244,81,30,0.5); opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
+    .back-to-top { position: fixed; bottom: 1.5rem; right: 1.5rem; width: 3rem; height: 3rem; border-radius: 50%; background: var(--accent-strong); color: #fff; border: none; font-size: 1.3rem; cursor: pointer; z-index: 200; box-shadow: 0 2px 12px rgba(244,81,30,0.5); opacity: 0; transform: translateY(20px); transition: opacity 0.3s, transform 0.3s; pointer-events: none; }
     .back-to-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
-    .back-to-top:hover { background: var(--accent-glow); transform: translateY(-3px); }
+    .back-to-top:hover { background: #a83612; transform: translateY(-3px); }
   </style>
 </head>
 <body>
@@ -155,12 +158,13 @@
   <p class="tagline">Domina il <em>fuoco</em>. Padroneggia la <em>brace</em>.</p>
   <h1>Weber 5750 Masterclass</h1>
   <p class="subtitle">La guida definitiva per il tuo Weber Kettle 57cm a carbonella: accensione, gestione prese d'aria, cottura diretta e indiretta, temperature per ogni pietanza.</p>
-  <nav class="cta-group" aria-label="Navigazione principale">
-    <a href="#setup" class="btn btn-primary">Inizia il Percorso</a>
-    <a href="#tabelle" class="btn btn-outline">Vai alle Tabelle</a>
-    <a href="ricettario.html" class="btn btn-outline">🍖 Ricettario Completo</a>
-  </nav>
 </header>
+
+<nav class="cta-group" aria-label="Navigazione principale">
+  <a href="#setup" class="btn btn-primary">Inizia il Percorso</a>
+  <a href="#tabelle" class="btn btn-outline">Vai alle Tabelle</a>
+  <a href="ricettario.html" class="btn btn-outline"><span aria-hidden="true">🍖</span> Ricettario Completo</a>
+</nav>
 
 <main>
 
@@ -318,9 +322,9 @@
   <h2 id="tabelle-heading">Tabelle Complete — Tutte le Pietanze</h2>
 
   <h3>Manzo</h3>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella cottura manzo (scorrevole orizzontalmente)">
     <table aria-label="Tabella cottura manzo">
-      <thead><tr><th>Taglio</th><th>Spessore</th><th>Tecnica</th><th>Temp BBQ</th><th>Temp Interna</th><th>Cottura</th><th>Tempo indicativo</th></tr></thead>
+      <thead><tr><th scope="col">Taglio</th><th scope="col">Spessore</th><th scope="col">Tecnica</th><th scope="col">Temp BBQ</th><th scope="col">Temp Interna</th><th scope="col">Cottura</th><th scope="col">Tempo indicativo</th></tr></thead>
       <tbody>
         <tr><td data-label="Taglio">Bistecca (Ribeye, T-Bone, NY Strip)</td><td data-label="Spessore">2–3 cm</td><td data-label="Tecnica">Diretta</td><td data-label="Temp BBQ">260–290°C</td><td data-label="Temp Interna">52–55°C</td><td data-label="Cottura">Medium Rare</td><td data-label="Tempo">pochi min/lato</td></tr>
         <tr><td data-label="Taglio">Bistecca spessa (Tomahawk, Cowboy)</td><td data-label="Spessore">4–6 cm</td><td data-label="Tecnica">Reverse Sear</td><td data-label="Temp BBQ">120→290°C</td><td data-label="Temp Interna">52–55°C</td><td data-label="Cottura">Medium Rare</td><td data-label="Tempo">25–35m + sear</td></tr>
@@ -338,9 +342,9 @@
   </div>
 
   <h3>Maiale</h3>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella cottura maiale (scorrevole orizzontalmente)">
     <table aria-label="Tabella cottura maiale">
-      <thead><tr><th>Taglio</th><th>Spessore</th><th>Tecnica</th><th>Temp BBQ</th><th>Temp Interna</th><th>Tempo indicativo</th></tr></thead>
+      <thead><tr><th scope="col">Taglio</th><th scope="col">Spessore</th><th scope="col">Tecnica</th><th scope="col">Temp BBQ</th><th scope="col">Temp Interna</th><th scope="col">Tempo indicativo</th></tr></thead>
       <tbody>
         <tr><td data-label="Taglio">Costolette (Baby Back Ribs)</td><td data-label="Spessore">Mezzo rack</td><td data-label="Tecnica">3-2-1 / Snake</td><td data-label="Temp BBQ">120–135°C</td><td data-label="Temp Interna">88–92°C</td><td data-label="Tempo">5–6 ore</td></tr>
         <tr><td data-label="Taglio">Ribs St. Louis Cut</td><td data-label="Spessore">Rack intero</td><td data-label="Tecnica">3-2-1 / Snake</td><td data-label="Temp BBQ">120–135°C</td><td data-label="Temp Interna">88–92°C</td><td data-label="Tempo">5–6 ore</td></tr>
@@ -355,26 +359,26 @@
   </div>
 
   <h3>Pollame</h3>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella cottura pollame (scorrevole orizzontalmente)">
     <table aria-label="Tabella cottura pollame">
-      <thead><tr><th>Taglio</th><th>Peso/Spessore</th><th>Tecnica</th><th>Temp BBQ</th><th>Temp Interna</th><th>Tempo indicativo</th></tr></thead>
+      <thead><tr><th scope="col">Taglio</th><th scope="col">Peso/Spessore</th><th scope="col">Tecnica</th><th scope="col">Temp BBQ</th><th scope="col">Temp Interna</th><th scope="col">Tempo indicativo</th></tr></thead>
       <tbody>
-        <tr><td data-label="Taglio">Pollo intero</td><td data-label="Peso/Spessore">1.5–2 kg</td><td data-label="Tecnica">Indiretta</td><td data-label="Temp BBQ">180–200°C</td><td data-label="Temp Interna">66–68°C (petto) / 78–80°C (coscia)</td><td data-label="Tempo">60–80 min</td></tr>
-        <tr><td data-label="Taglio">Petto di pollo (con osso e pelle)</td><td data-label="Peso/Spessore">—</td><td data-label="Tecnica">Diretta media + indiretta</td><td data-label="Temp BBQ">200°C</td><td data-label="Temp Interna">65–68°C</td><td data-label="Tempo">30–40 min</td></tr>
-        <tr><td data-label="Taglio">Petto di pollo (senza osso)</td><td data-label="Peso/Spessore">2 cm</td><td data-label="Tecnica">Diretta media</td><td data-label="Temp BBQ">200–230°C</td><td data-label="Temp Interna">65–68°C</td><td data-label="Tempo">pochi min/lato</td></tr>
+        <tr><td data-label="Taglio">Pollo intero</td><td data-label="Peso/Spessore">1.5–2 kg</td><td data-label="Tecnica">Indiretta</td><td data-label="Temp BBQ">180–200°C</td><td data-label="Temp Interna">74°C (petto) / 78–80°C (coscia)</td><td data-label="Tempo">60–80 min</td></tr>
+        <tr><td data-label="Taglio">Petto di pollo (con osso e pelle)</td><td data-label="Peso/Spessore">—</td><td data-label="Tecnica">Diretta media + indiretta</td><td data-label="Temp BBQ">200°C</td><td data-label="Temp Interna">74°C</td><td data-label="Tempo">30–40 min</td></tr>
+        <tr><td data-label="Taglio">Petto di pollo (senza osso)</td><td data-label="Peso/Spessore">2 cm</td><td data-label="Tecnica">Diretta media</td><td data-label="Temp BBQ">200–230°C</td><td data-label="Temp Interna">74°C</td><td data-label="Tempo">pochi min/lato</td></tr>
         <tr><td data-label="Taglio">Cosciotti / Sovracosce</td><td data-label="Peso/Spessore">—</td><td data-label="Tecnica">Diretta</td><td data-label="Temp BBQ">200–230°C</td><td data-label="Temp Interna">78–80°C</td><td data-label="Tempo">8–10 min/lato</td></tr>
         <tr><td data-label="Taglio">Ali di pollo</td><td data-label="Peso/Spessore">—</td><td data-label="Tecnica">Indiretta → Diretta</td><td data-label="Temp BBQ">160→230°C</td><td data-label="Temp Interna">74°C</td><td data-label="Tempo">25m + 5m/lato</td></tr>
-        <tr><td data-label="Taglio">Tacchino intero</td><td data-label="Peso/Spessore">4–6 kg</td><td data-label="Tecnica">Indiretta</td><td data-label="Temp BBQ">160–180°C</td><td data-label="Temp Interna">66–68°C (petto)</td><td data-label="Tempo">2.5–3.5 ore</td></tr>
-        <tr><td data-label="Taglio">Spiedini di pollo</td><td data-label="Peso/Spessore">Cubetti 3 cm</td><td data-label="Tecnica">Diretta</td><td data-label="Temp BBQ">230–250°C</td><td data-label="Temp Interna">68–70°C</td><td data-label="Tempo">10–12 min</td></tr>
+        <tr><td data-label="Taglio">Tacchino intero</td><td data-label="Peso/Spessore">4–6 kg</td><td data-label="Tecnica">Indiretta</td><td data-label="Temp BBQ">160–180°C</td><td data-label="Temp Interna">74°C (petto)</td><td data-label="Tempo">2.5–3.5 ore</td></tr>
+        <tr><td data-label="Taglio">Spiedini di pollo</td><td data-label="Peso/Spessore">Cubetti 3 cm</td><td data-label="Tecnica">Diretta</td><td data-label="Temp BBQ">230–250°C</td><td data-label="Temp Interna">74°C</td><td data-label="Tempo">10–12 min</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="tip"><strong>Petto di pollo: 65–68°C è la temperatura da pitmaster.</strong> La salmonella muore a 60°C se mantenuta per 12 minuti (pastorizzazione a bassa temperatura). A 73°C il petto è già stracotto e secco. Togli a 63–65°C, lascia riposare: arriva a 68°C e resta succosissimo.</div>
+  <div class="tip"><strong>Petto di pollo: sicurezza prima di tutto.</strong> La soglia ufficiale di sicurezza per il pollame è <strong>74°C al cuore</strong> (linee guida USDA): a quella temperatura la carne è sicura. Molti pitmaster preferiscono togliere il petto a 65–68°C perché a 74°C è più asciutto, ma è sicuro solo se la temperatura interna resta nel range di pastorizzazione per il tempo previsto dalle tabelle ufficiali, con un termometro affidabile e senza cali di temperatura. Se non hai attrezzatura e certezze, cuoci fino a 74°C: il riposo farà salire la temperatura di altri 2–4°C.</div>
 
   <h3>Pesce e Frutti di Mare</h3>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella cottura pesce (scorrevole orizzontalmente)">
     <table aria-label="Tabella cottura pesce">
-      <thead><tr><th>Tipo</th><th>Spessore</th><th>Tecnica</th><th>Temp BBQ</th><th>Temp Interna</th><th>Tempo indicativo</th></tr></thead>
+      <thead><tr><th scope="col">Tipo</th><th scope="col">Spessore</th><th scope="col">Tecnica</th><th scope="col">Temp BBQ</th><th scope="col">Temp Interna</th><th scope="col">Tempo indicativo</th></tr></thead>
       <tbody>
         <tr><td data-label="Tipo">Salmone (trancio)</td><td data-label="Spessore">3–4 cm</td><td data-label="Tecnica">Diretta media</td><td data-label="Temp BBQ">200–220°C</td><td data-label="Temp Interna">48–52°C</td><td data-label="Tempo">4–5 min/lato</td></tr>
         <tr><td data-label="Tipo">Orata / Branzino intero</td><td data-label="Spessore">400–600 g</td><td data-label="Tecnica">Indiretta</td><td data-label="Temp BBQ">180–200°C</td><td data-label="Temp Interna">55–58°C</td><td data-label="Tempo">18–25 min</td></tr>
@@ -388,9 +392,9 @@
   </div>
 
   <h3>Verdure & Contorni</h3>
-  <div class="table-wrap">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tabella cottura verdure (scorrevole orizzontalmente)">
     <table aria-label="Tabella cottura verdure">
-      <thead><tr><th>Alimento</th><th>Preparazione</th><th>Tecnica</th><th>Temp BBQ</th><th>Tempo indicativo</th></tr></thead>
+      <thead><tr><th scope="col">Alimento</th><th scope="col">Preparazione</th><th scope="col">Tecnica</th><th scope="col">Temp BBQ</th><th scope="col">Tempo indicativo</th></tr></thead>
       <tbody>
         <tr><td data-label="Alimento">Pannocchie</td><td data-label="Preparazione">Con foglie, ammollo 30 min</td><td data-label="Tecnica">Diretta media</td><td data-label="Temp BBQ">180–200°C</td><td data-label="Tempo">20–25 min</td></tr>
         <tr><td data-label="Alimento">Peperoni</td><td data-label="Preparazione">Interi</td><td data-label="Tecnica">Diretta alta</td><td data-label="Temp BBQ">250–280°C</td><td data-label="Tempo">10–15 min</td></tr>
@@ -513,7 +517,7 @@
   const btn = document.getElementById('backToTop');
   window.addEventListener('scroll', () => {
     btn.classList.toggle('visible', window.scrollY > 500);
-  });
+  }, { passive: true });
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
